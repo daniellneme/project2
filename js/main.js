@@ -161,3 +161,95 @@ if (readMoreBtn) {
   });
 }
 
+// ---------- Character counter and form validation (contact.html) ----------
+
+const form = document.querySelector("#contactForm");
+
+if (form) {
+  const message = document.querySelector("#message");
+  const messageCount = document.querySelector("#messageCount");
+  const confirmBox = document.querySelector("#confirmBox");
+
+  // Show how many characters are in the message.
+  function updateCount() {
+    messageCount.textContent = `${message.value.length} / ${message.maxLength} characters`;
+  }
+
+  // Show an error message under a field and mark the field as invalid.
+  function showError(input, text) {
+    input.classList.add("is-invalid");
+    document.querySelector(`#${input.id}Feedback`).textContent = text;
+  }
+
+  // Remove the error message and the invalid mark from a field.
+  function clearError(input) {
+    input.classList.remove("is-invalid");
+    document.querySelector(`#${input.id}Feedback`).textContent = "";
+  }
+
+  // Return a clear message for a required field that is empty.
+  function missingMessage(input) {
+    if (input.id === "firstName") {
+      return "Please enter your first name.";
+    } else if (input.id === "lastName") {
+      return "Please enter your last name.";
+    } else if (input.id === "email") {
+      return "Please enter your email address.";
+    } else if (input.id === "topic") {
+      return "Please choose a topic.";
+    } else if (input.id === "message") {
+      return "Please write a message.";
+    }
+    return "Please tick this box so we can contact you.";
+  }
+
+  // Check one field. Show a message and return false if it has a problem.
+  function checkField(input) {
+    clearError(input);
+    if (input.validity.valueMissing) {
+      showError(input, missingMessage(input));
+      return false;
+    }
+    if (input.validity.typeMismatch) {
+      showError(input, "Enter a valid email address, such as name@example.com.");
+      return false;
+    }
+    if (input.validity.tooShort) {
+      showError(input, `Please write at least ${input.minLength} characters.`);
+      return false;
+    }
+    return true;
+  }
+
+  message.addEventListener("input", updateCount);
+
+  // On submit: stop the reload, check every field, then focus a problem or confirm.
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    confirmBox.classList.add("d-none");
+
+    let allGood = true;
+    form.querySelectorAll("[required]").forEach(field => {
+      if (!checkField(field)) allGood = false;
+    });
+
+    if (!allGood) {
+      form.querySelector(".is-invalid").focus();
+      return;
+    }
+
+    // textContent (not innerHTML) because the visitor typed the name.
+    const firstName = document.querySelector("#firstName");
+    confirmBox.textContent = `Thanks, ${firstName.value}! We will reply soon.`;
+    confirmBox.classList.remove("d-none");
+    form.reset();
+    updateCount();
+  });
+
+  // Re-check a field that is marked invalid so its message clears once fixed.
+  form.addEventListener("input", event => {
+    if (event.target.classList.contains("is-invalid")) {
+      checkField(event.target);
+    }
+  });
+}
