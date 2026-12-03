@@ -1,0 +1,154 @@
+/* ---------- Design tokens (match the Figma style guide) ---------- */
+:root {
+  --color-primary: #a63a1b;
+  --color-accent: #f4b860;
+  --color-surface: #fff4e6;
+  --color-text: #2b1d16;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --radius: 12px;
+
+  /* Override the Bootstrap primary theme tokens */
+  --bs-primary-bg: var(--color-primary);
+  --bs-primary-fg: var(--color-primary);
+  --bs-primary-fg-emphasis: #7c2a12;
+  --bs-primary-border: var(--color-primary);
+  --bs-primary-focus-ring: var(--color-primary);
+  --bs-primary-contrast: #ffffff;
+}
+
+/* Lighter colours so text stays readable on the dark background */
+[data-bs-theme="dark"] {
+  --color-surface: #3a2a21;
+  --color-text: #fff4e6;
+  --bs-primary-fg: #ffb199;
+  --bs-primary-fg-emphasis: #ffd0c2;
+  --bs-primary-border: #ffb199;
+  --bs-primary-focus-ring: #ffb199;
+}
+
+.btn-solid.theme-primary,
+.badge.theme-primary {
+  --bs-theme-bg: var(--color-primary);
+  --bs-theme-border: var(--color-primary);
+  --bs-theme-contrast: #ffffff;
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--bs-primary-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Hub page ---------- */
+.hero-img {
+  height: 240px;
+  object-fit: cover;
+}
+
+.recipe-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.card {
+  border-radius: var(--radius);
+}
+
+/* Card meta row: our own Flexbox layout */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  font-size: 14px;
+}
+
+.category-tag {
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius);
+  background-color: var(--color-accent);
+  color: #2b1d16;
+}
+
+.filter-btn.is-active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.save-btn.is-saved {
+  --bs-theme-bg: var(--color-accent);
+  --bs-theme-border: var(--color-accent);
+  --bs-theme-contrast: #2b1d16;
+  background-color: var(--color-accent);
+  color: #2b1d16;
+}
+
+/* ---------- Detail page ---------- */
+.detail-img {
+  max-height: 420px;
+  object-fit: cover;
+}
+
+/* Sidebar stats: our own CSS Grid layout */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.stat {
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 20px;
+}
+
+/* ---------- Contact page ---------- */
+.contact-form {
+  max-width: 800px;
+}
+
+/* ---------- Footer: our own Flexbox layout ---------- */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .hero-img {
+    height: 420px;
+  }
+
+  .site-footer {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
