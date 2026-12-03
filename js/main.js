@@ -145,3 +145,19 @@ if (recipeList) {
 
   update();
 }
+
+// ---------- Read more / Show less (detail.html) ----------
+
+const readMoreBtn = document.querySelector("#readMoreBtn");
+
+if (readMoreBtn) {
+  const moreText = document.querySelector("#moreText");
+
+  // Show or hide the extra paragraph and update the button.
+  readMoreBtn.addEventListener("click", () => {
+    const isHidden = moreText.classList.toggle("d-none");
+    readMoreBtn.textContent = isHidden ? "Read more" : "Show less";
+    readMoreBtn.setAttribute("aria-expanded", !isHidden);
+  });
+}
+
