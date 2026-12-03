@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How to make fluffy pancakes topped with fresh berries.">
+  <title>Fluffy Berry Pancakes | Recipe Box</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar md:navbar-expand bg-1 fg-2" aria-label="Main">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">Recipe Box</a>
+        <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+          <div class="drawer-header">
+            <div class="drawer-title" id="navbarNavLabel">Menu</div>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="detail.html" aria-current="page">Featured Recipe</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </dialog>
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <button type="button" class="btn-outline btn-sm theme-secondary" id="themeBtn" aria-pressed="false">Dark mode</button>
+          <span class="badge theme-primary">Saved: <span id="savedCount">0</span></span>
+        </div>
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="mt-4">
+      <h1>Fluffy Berry Pancakes</h1>
+      <p class="lead">A thick, soft stack of pancakes topped with raspberries and blueberries.</p>
+    </div>
+
+    <div class="row g-4">
+      <article class="col-12 md:col-8">
+        <h2>Overview</h2>
+        <p>These pancakes use basic ingredients and one bowl, so they work well for a slow weekend breakfast.</p>
+        <button type="button" class="btn-outline theme-primary mb-3" id="readMoreBtn" aria-expanded="false" aria-controls="moreText">Read more</button>
+        <p class="d-none" id="moreText">The secret to a fluffy pancake is not over-mixing. Stir until the flour just disappears and leave the small lumps. Let the batter rest for five minutes while the pan heats up.</p>
+
+        <figure>
+          <img src="images/pancakes.jpg" class="w-100 rounded-3 detail-img" alt="Stack of pancakes with raspberries and blueberries on a pink plate">
+          <figcaption class="small">Photo by Jaqueline Pelzer on Unsplash</figcaption>
+        </figure>
+
+        <h2>Ingredients</h2>
+        <ul>
+          <li>1 1/2 cups flour</li>
+          <li>1 tablespoon sugar</li>
+          <li>2 teaspoons baking powder</li>
+          <li>1 egg</li>
+          <li>1 1/4 cups milk</li>
+          <li>2 tablespoons melted butter</li>
+          <li>Fresh berries and syrup</li>
+        </ul>
+
+        <h2>Method</h2>
+        <ol>
+          <li>Mix the flour, sugar and baking powder in a bowl.</li>
+          <li>Add the egg, milk and melted butter, then stir until just combined.</li>
+          <li>Pour 1/4 cup of batter into a warm, lightly buttered pan.</li>
+          <li>Flip when bubbles appear, then cook for one more minute.</li>
+          <li>Stack and top with berries and syrup.</li>
+        </ol>
+
+        <h2>Key points</h2>
+        <ul>
+          <li>Keep the heat at medium so the middle cooks through.</li>
+          <li>Flip each pancake only once.</li>
+          <li>Keep finished pancakes warm under a clean towel.</li>
+        </ul>
+
+        <h2>Questions</h2>
+        <div class="accordion">
+          <details class="accordion-item" name="faq">
+            <summary class="accordion-header">Can I make the batter the night before?</summary>
+            <div class="accordion-body">It is best made fresh, but you can mix the dry ingredients the night before.</div>
+          </details>
+          <details class="accordion-item" name="faq">
+            <summary class="accordion-header">Can I use frozen berries?</summary>
+            <div class="accordion-body">Yes. Warm them in a small pot with a spoon of syrup and pour them over the stack.</div>
+          </details>
+          <details class="accordion-item" name="faq">
+            <summary class="accordion-header">Why are my pancakes flat?</summary>
+            <div class="accordion-body">Check that your baking powder is fresh and try not to over-mix the batter.</div>
+          </details>
+        </div>
+      </article>
+
+      <aside class="col-12 md:col-4" aria-labelledby="detailsTitle">
+        <h2 id="detailsTitle">Recipe details</h2>
+        <dl>
+          <dt>Category</dt>
+          <dd>Breakfast</dd>
+          <dt>Skill level</dt>
+          <dd>Easy</dd>
+          <dt>Equipment</dt>
+          <dd>One bowl, whisk and frying pan</dd>
+        </dl>
+
+        <!-- Custom CSS Grid block (see .stats-grid in style.css) -->
+        <div class="stats-grid">
+          <div class="stat"><strong>10 min</strong> Prep</div>
+          <div class="stat"><strong>15 min</strong> Cook</div>
+          <div class="stat"><strong>4</strong> Servings</div>
+          <div class="stat"><strong>25 min</strong> Total</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Recipe Box</p>
+    <p>Photos from <a href="https://unsplash.com">Unsplash</a></p>
+    <a href="contact.html">Send us a message</a>
+  </footer>
+
+</body>
+</html>
