@@ -1,0 +1,121 @@
+// Recipe data for the hub page. main.js turns each object into a card.
+// category must match the data-category on a filter button exactly.
+const recipes = [
+  {
+    id: 1,
+    title: "Fluffy Berry Pancakes",
+    category: "Breakfast",
+    description: "A soft stack topped with raspberries and blueberries.",
+    image: "images/pancakes.jpg",
+    alt: "Stack of pancakes with raspberries and blueberries on a pink plate",
+    credit: "Jaqueline Pelzer",
+    minutes: 25,
+    servings: 4,
+    ingredients: ["Flour", "Baking powder", "Egg", "Milk", "Butter", "Fresh berries"],
+    steps: ["Mix the dry ingredients.", "Stir in the egg, milk and butter.", "Cook on a warm pan, flipping once."]
+  },
+  {
+    id: 2,
+    title: "Avocado Egg Toast",
+    category: "Breakfast",
+    description: "Crisp toast with mashed avocado and a fried egg.",
+    image: "images/avocado-toast.jpg",
+    alt: "Toast topped with mashed avocado, fried eggs and microgreens",
+    credit: "Natallia Strok",
+    minutes: 10,
+    servings: 1,
+    ingredients: ["Thick bread", "Avocado", "Egg", "Lemon juice", "Salt and pepper"],
+    steps: ["Toast the bread.", "Mash the avocado with lemon juice and salt.", "Fry the egg and place it on top."]
+  },
+  {
+    id: 3,
+    title: "Berry Smoothie Bowl",
+    category: "Breakfast",
+    description: "A thick, cold smoothie topped with berries.",
+    image: "images/smoothie-bowl.jpg",
+    alt: "Pink smoothie bowl topped with strawberries, blueberries and seeds",
+    credit: "Karolin Baitinger",
+    minutes: 5,
+    servings: 2,
+    ingredients: ["Frozen berries", "Banana", "Yogurt", "Milk", "Seeds"],
+    steps: ["Blend the berries, banana, yogurt and a little milk.", "Pour into bowls.", "Top with berries and seeds."]
+  },
+  {
+    id: 4,
+    title: "Tomato Spaghetti",
+    category: "Dinner",
+    description: "Simple pasta in a rich tomato sauce.",
+    image: "images/spaghetti.jpg",
+    alt: "Plate of spaghetti in tomato sauce with chopped parsley",
+    credit: "Mandy Bourke",
+    minutes: 30,
+    servings: 4,
+    ingredients: ["Spaghetti", "Canned tomatoes", "Garlic", "Olive oil", "Parsley"],
+    steps: ["Boil the spaghetti.", "Cook the garlic in oil, then add the tomatoes and simmer.", "Toss the pasta in the sauce."]
+  },
+  {
+    id: 5,
+    title: "Vegetable Fried Rice",
+    category: "Dinner",
+    description: "A quick way to use up leftover rice.",
+    image: "images/fried-rice.jpg",
+    alt: "Mound of fried rice with peas and corn on a white plate",
+    credit: "Christopher Alvarenga",
+    minutes: 20,
+    servings: 3,
+    ingredients: ["Cooked rice", "Peas", "Carrot", "Egg", "Soy sauce", "Green onion"],
+    steps: ["Stir-fry the vegetables.", "Scramble the egg in the same pan.", "Add the rice and soy sauce and fry until hot."]
+  },
+  {
+    id: 6,
+    title: "Beef Tacos",
+    category: "Dinner",
+    description: "Tender beef with onion and cilantro in corn tortillas.",
+    image: "images/beef-tacos.jpg",
+    alt: "Three beef tacos topped with chopped onion and cilantro",
+    credit: "Jeswin Thomas",
+    minutes: 35,
+    servings: 4,
+    ingredients: ["Beef", "Corn tortillas", "Onion", "Cilantro", "Lime", "Taco spices"],
+    steps: ["Cook the beef with the spices.", "Warm the tortillas.", "Fill and top with onion, cilantro and lime."]
+  },
+  {
+    id: 7,
+    title: "Chocolate Chip Cookies",
+    category: "Dessert",
+    description: "Chewy cookies with plenty of chocolate.",
+    image: "images/cookies.jpg",
+    alt: "Chocolate chip cookies cooling on a wire rack",
+    credit: "Stanley Kustamin",
+    minutes: 30,
+    servings: 12,
+    ingredients: ["Flour", "Brown sugar", "Butter", "Egg", "Baking soda", "Chocolate chips"],
+    steps: ["Cream the butter and sugar, then add the egg.", "Mix in the dry ingredients and chocolate.", "Bake at 350°F for about 11 minutes."]
+  },
+  {
+    id: 8,
+    title: "Fudge Brownies",
+    category: "Dessert",
+    description: "Dense chocolate squares with a light dusting of sugar.",
+    image: "images/brownies.jpg",
+    alt: "Square chocolate brownies dusted with powdered sugar",
+    credit: "Jessie Maxwell",
+    minutes: 40,
+    servings: 9,
+    ingredients: ["Butter", "Sugar", "Eggs", "Cocoa powder", "Flour", "Icing sugar"],
+    steps: ["Melt the butter and stir in the sugar and eggs.", "Fold in the cocoa and flour.", "Bake at 350°F for about 25 minutes, cool and cut."]
+  },
+  {
+    id: 9,
+    title: "Apple Crumble Pie",
+    category: "Dessert",
+    description: "Warm apples under a crunchy brown sugar topping.",
+    image: "images/apple-crumble.jpg",
+    alt: "Apple crumble pie with one slice removed, beside apples and butter",
+    credit: "Patrick Fore",
+    minutes: 70,
+    servings: 8,
+    ingredients: ["Pie crust", "Apples", "Cinnamon", "Flour", "Brown sugar", "Butter"],
+    steps: ["Fill the crust with sliced apples and cinnamon.", "Rub flour, sugar and butter into crumbs for the top.", "Bake at 375°F for about 50 minutes."]
+  }
+];
