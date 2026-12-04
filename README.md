@@ -1,4 +1,4 @@
-# Recipe Box
+# Daniel Neme's Kitchen
 
 CCT360H5 Project 2: an interactive, responsive recipe catalogue (Option C).
 

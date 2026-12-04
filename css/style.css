@@ -1,9 +1,9 @@
-/* ---------- Design tokens (match the Figma style guide) ---------- */
+/* Design tokens (match the Figma style guide) */
 :root {
-  --color-primary: #a63a1b;
-  --color-accent: #f4b860;
-  --color-surface: #fff4e6;
-  --color-text: #2b1d16;
+  --color-primary: brown;
+  --color-accent: sandybrown;
+  --color-surface: oldlace;
+  --color-text: black;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 32px;
@@ -12,41 +12,30 @@
   /* Override the Bootstrap primary theme tokens */
   --bs-primary-bg: var(--color-primary);
   --bs-primary-fg: var(--color-primary);
-  --bs-primary-fg-emphasis: #7c2a12;
+  --bs-primary-fg-emphasis: maroon;
   --bs-primary-border: var(--color-primary);
   --bs-primary-focus-ring: var(--color-primary);
-  --bs-primary-contrast: #ffffff;
+  --bs-primary-contrast: white;
 }
 
 /* Lighter colours so text stays readable on the dark background */
 [data-bs-theme="dark"] {
-  --color-surface: #3a2a21;
-  --color-text: #fff4e6;
-  --bs-primary-fg: #ffb199;
-  --bs-primary-fg-emphasis: #ffd0c2;
-  --bs-primary-border: #ffb199;
-  --bs-primary-focus-ring: #ffb199;
+  --color-surface: darkslategray;
+  --color-text: oldlace;
+  --bs-primary-fg: lightsalmon;
+  --bs-primary-fg-emphasis: peachpuff;
+  --bs-primary-border: lightsalmon;
+  --bs-primary-focus-ring: lightsalmon;
 }
 
 .btn-solid.theme-primary,
 .badge.theme-primary {
   --bs-theme-bg: var(--color-primary);
   --bs-theme-border: var(--color-primary);
-  --bs-theme-contrast: #ffffff;
+  --bs-theme-contrast: white;
 }
 
-/* Visible keyboard focus */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--bs-primary-focus-ring);
-  outline-offset: 2px;
-}
-
-/* ---------- Hub page ---------- */
+/* Hub page */
 .hero-img {
   height: 240px;
   object-fit: cover;
@@ -75,23 +64,23 @@ summary:focus-visible {
   padding: 2px var(--space-sm);
   border-radius: var(--radius);
   background-color: var(--color-accent);
-  color: #2b1d16;
+  color: black;
 }
 
 .filter-btn.is-active {
   background-color: var(--color-primary);
-  color: #ffffff;
+  color: white;
 }
 
 .save-btn.is-saved {
   --bs-theme-bg: var(--color-accent);
   --bs-theme-border: var(--color-accent);
-  --bs-theme-contrast: #2b1d16;
+  --bs-theme-contrast: black;
   background-color: var(--color-accent);
-  color: #2b1d16;
+  color: black;
 }
 
-/* ---------- Detail page ---------- */
+/* Detail page */
 .detail-img {
   max-height: 420px;
   object-fit: cover;
@@ -117,12 +106,12 @@ summary:focus-visible {
   font-size: 20px;
 }
 
-/* ---------- Contact page ---------- */
+/* Contact page */
 .contact-form {
   max-width: 800px;
 }
 
-/* ---------- Footer: our own Flexbox layout ---------- */
+/* Footer: our own Flexbox layout */
 .site-footer {
   display: flex;
   flex-direction: column;

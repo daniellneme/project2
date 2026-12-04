@@ -1,12 +1,10 @@
-// Recipe Box: all page interactivity.
-// One file is shared by the three pages, so each section first checks
-// that its elements exist on the current page.
+// All three pages use this file, so each part checks that its elements exist.
 
-// ---------- Dark mode (all pages) ----------
+// Dark mode (all pages)
 
 const themeBtn = document.querySelector("#themeBtn");
 
-// Switch data-bs-theme on <html> and update the button text and aria-pressed.
+// Switch between light and dark mode.
 themeBtn.addEventListener("click", () => {
   const root = document.documentElement;
   const goDark = root.getAttribute("data-bs-theme") !== "dark";
@@ -15,7 +13,7 @@ themeBtn.addEventListener("click", () => {
   themeBtn.setAttribute("aria-pressed", goDark);
 });
 
-// ---------- Recipe cards, saving, filter and search (index.html) ----------
+// Recipe cards, saving, filter and search (index.html)
 
 const recipeList = document.querySelector("#recipeList");
 
@@ -33,7 +31,7 @@ if (recipeList) {
     return list.map(text => `<li>${text}</li>`).join("");
   }
 
-  // Return the HTML for the dialog that belongs to one recipe.
+  // Pop-up for one recipe.
   function dialogHTML(recipe) {
     let fullPage = "";
     if (recipe.id === 1) {
@@ -59,8 +57,7 @@ if (recipeList) {
       </dialog>`;
   }
 
-  // Return the HTML for one card. A saved recipe stays marked when redrawn.
-  // Only our own data from data.js goes into innerHTML.
+  // Card for one recipe.
   function cardHTML(recipe) {
     const isSaved = savedIds.includes(recipe.id);
     return `
@@ -87,7 +84,7 @@ if (recipeList) {
       </div>`;
   }
 
-  // Draw a list of recipes and update the result count.
+  // Draw the cards and the count.
   function renderRecipes(list) {
     if (list.length === 0) {
       recipeList.innerHTML = `<p>No results. Try another search or category.</p>`;
@@ -97,7 +94,7 @@ if (recipeList) {
     count.textContent = `Showing ${list.length} of ${recipes.length} recipes`;
   }
 
-  // Filter by category and search text together, then redraw.
+  // Filter by category and search.
   function update() {
     const shown = recipes.filter(recipe =>
       (activeCategory === "All" || recipe.category === activeCategory) &&
@@ -106,7 +103,7 @@ if (recipeList) {
     renderRecipes(shown);
   }
 
-  // One listener on the container handles every Save button.
+  // Save buttons
   recipeList.addEventListener("click", event => {
     const btn = event.target.closest(".save-btn");
     if (!btn) return;
@@ -124,7 +121,7 @@ if (recipeList) {
     savedCount.textContent = savedIds.length;
   });
 
-  // Category buttons: remember the choice and mark the active button.
+  // Category buttons
   filterButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       activeCategory = btn.dataset.category;
@@ -137,7 +134,7 @@ if (recipeList) {
     });
   });
 
-  // Live search: runs on every keystroke and ignores capital letters.
+  // Search box
   searchBox.addEventListener("input", event => {
     query = event.target.value.toLowerCase();
     update();
@@ -146,14 +143,14 @@ if (recipeList) {
   update();
 }
 
-// ---------- Read more / Show less (detail.html) ----------
+// Read more / Show less (detail.html)
 
 const readMoreBtn = document.querySelector("#readMoreBtn");
 
 if (readMoreBtn) {
   const moreText = document.querySelector("#moreText");
 
-  // Show or hide the extra paragraph and update the button.
+  // Show or hide the extra text.
   readMoreBtn.addEventListener("click", () => {
     const isHidden = moreText.classList.toggle("d-none");
     readMoreBtn.textContent = isHidden ? "Read more" : "Show less";
@@ -161,7 +158,7 @@ if (readMoreBtn) {
   });
 }
 
-// ---------- Character counter and form validation (contact.html) ----------
+// Character counter and form validation (contact.html)
 
 const form = document.querySelector("#contactForm");
 
@@ -175,19 +172,19 @@ if (form) {
     messageCount.textContent = `${message.value.length} / ${message.maxLength} characters`;
   }
 
-  // Show an error message under a field and mark the field as invalid.
+  // Show an error under a field.
   function showError(input, text) {
     input.classList.add("is-invalid");
     document.querySelector(`#${input.id}Feedback`).textContent = text;
   }
 
-  // Remove the error message and the invalid mark from a field.
+  // Remove the error.
   function clearError(input) {
     input.classList.remove("is-invalid");
     document.querySelector(`#${input.id}Feedback`).textContent = "";
   }
 
-  // Return a clear message for a required field that is empty.
+  // Message for an empty field.
   function missingMessage(input) {
     if (input.id === "firstName") {
       return "Please enter your first name.";
@@ -203,7 +200,7 @@ if (form) {
     return "Please tick this box so we can contact you.";
   }
 
-  // Check one field. Show a message and return false if it has a problem.
+  // Check one field.
   function checkField(input) {
     clearError(input);
     if (input.validity.valueMissing) {
@@ -223,7 +220,7 @@ if (form) {
 
   message.addEventListener("input", updateCount);
 
-  // On submit: stop the reload, check every field, then focus a problem or confirm.
+  // Check the form when Send is pressed.
   form.addEventListener("submit", event => {
     event.preventDefault();
     confirmBox.classList.add("d-none");
@@ -238,7 +235,7 @@ if (form) {
       return;
     }
 
-    // textContent (not innerHTML) because the visitor typed the name.
+    // textContent because the visitor typed the name.
     const firstName = document.querySelector("#firstName");
     confirmBox.textContent = `Thanks, ${firstName.value}! We will reply soon.`;
     confirmBox.classList.remove("d-none");
@@ -246,7 +243,7 @@ if (form) {
     updateCount();
   });
 
-  // Re-check a field that is marked invalid so its message clears once fixed.
+  // Clear an error once the field is fixed.
   form.addEventListener("input", event => {
     if (event.target.classList.contains("is-invalid")) {
       checkField(event.target);
